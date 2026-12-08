@@ -29,7 +29,8 @@ export default function PrivacyPage() {
             website.
           </p>
           <p>
-            Information Officer: <strong>[name and contact email to be added]</strong>
+            Our Information Officer is the head of the company. You can reach them through our{" "}
+            <Link href="/contact/">contact form</Link>.
           </p>
 
           <h2>What we collect</h2>
@@ -72,14 +73,14 @@ export default function PrivacyPage() {
 
           <h2>How long we keep it</h2>
           <p>
-            We keep enquiries only for as long as we need them to respond and follow up, and for no longer than{" "}
-            <strong>[retention period to be confirmed]</strong> unless we enter into a working relationship with you.
+            We keep enquiries only for as long as we need them to respond and follow up, unless we enter into a
+            working relationship with you or the law requires us to keep them for longer.
           </p>
 
           <h2>How we protect it</h2>
           <p>
-            We limit access to people in the AgriSentry team who need it, use accounts protected by strong passwords and
-            two-factor authentication, and delete information we no longer need.
+            We limit access to the people in the AgriSentry team who need it, and delete information we no longer
+            need.
           </p>
 
           <h2>Your rights</h2>

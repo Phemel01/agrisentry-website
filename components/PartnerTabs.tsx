@@ -20,7 +20,7 @@ const tabs: Tab[] = [
     label: "Farmers",
     title: "Join a pilot",
     intro:
-      "We are looking for farms to help validate AgriSentry in real conditions. Tell us about your farm and we will be in touch to discuss a pilot or demonstration.",
+      "We are adding farms to our pilot to test AgriSentry in more growing conditions. Tell us about your farm and we will be in touch to discuss a pilot or demonstration.",
     config: farmerForm,
     Icon: IconSprout,
   },

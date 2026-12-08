@@ -33,7 +33,7 @@ export const farmerForm: FormConfig = {
   submitLabel: "Register pilot interest",
   successTitle: "Pilot interest registered",
   successBody:
-    "Thank you. We'll contact you using your preferred method to talk about your farm and whether it suits the current validation round.",
+    "Thank you. We'll contact you using your preferred method to talk about your farm and whether it suits the next round of pilot sites.",
   oneOf: { fields: ["phone", "email"], message: "Give a phone number or an email address so we can reach you." },
   fields: [
     { name: "name", label: "Your name", type: "text", required: true, autoComplete: "name", half: true },

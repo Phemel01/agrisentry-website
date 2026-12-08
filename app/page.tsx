@@ -3,8 +3,9 @@ import { site } from "@/content/site";
 import { awards } from "@/content/awards";
 import { milestones } from "@/content/milestones";
 import { pageMetadata } from "@/lib/seo";
-import { absUrl, asset, isVisible } from "@/lib/urls";
+import { absUrl, isVisible } from "@/lib/urls";
 import { FieldLines } from "@/components/FieldLines";
+import { Photo } from "@/components/Photo";
 import { Timeline } from "@/components/cards";
 import { ButtonLink, JsonLd, Section, SectionHeading } from "@/components/ui";
 import {
@@ -73,13 +74,20 @@ export default function Home() {
           </div>
           <div className="relative">
             {site.heroImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={asset(site.heroImage.src)}
-                alt={site.heroImage.alt}
-                fetchPriority="high"
-                className="aspect-[4/3] w-full rounded-[var(--radius-panel)] object-cover"
-              />
+              <figure className="mx-auto max-w-[26rem] lg:max-w-none">
+                <Photo
+                  name={site.heroImage.name}
+                  alt={site.heroImage.alt}
+                  priority
+                  width={960}
+                  height={1200}
+                  sizes="(min-width: 1024px) 30vw, 90vw"
+                  className="aspect-[4/5] rounded-[var(--radius-panel)]"
+                />
+                {site.heroImage.caption ? (
+                  <figcaption className="mt-3 text-[0.95rem] text-leaf">{site.heroImage.caption}</figcaption>
+                ) : null}
+              </figure>
             ) : (
               <FieldLines className="mx-auto w-full max-w-[24rem] lg:max-w-[34rem]" />
             )}
@@ -166,6 +174,41 @@ export default function Home() {
           <ButtonLink href="/solution/" variant="outline">
             Explore the solution
           </ButtonLink>
+        </div>
+      </Section>
+
+      {/* ── Pilot site ──────────────────────────────────────────────────── */}
+      <Section labelledBy="pilot-title" tone="field">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div className="lg:pt-4">
+            <h2 id="pilot-title" className="display text-[clamp(1.75rem,3.6vw,2.6rem)]">
+              Testing in real growing conditions
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-[1.1rem] text-ink">
+              Our pilot has started. Field nodes are installed in beds, planters and pots at our first pilot site,
+              where we are testing how they perform on real crops before working with more farms.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/partner/#farmers">Join a pilot</ButtonLink>
+              <ButtonLink href="/journey/" variant="outline">
+                View our journey
+              </ButtonLink>
+            </div>
+          </div>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {[
+              { name: "install-pots", alt: "A team member placing a field node beside potted plants in a greenhouse", cap: "Setting up nodes among potted crops" },
+              { name: "beds", alt: "A sealed field node with its probe cable among leafy greens in a raised bed", cap: "A node in a bed of leafy greens" },
+              { name: "greenhouse", alt: "A team member standing in the greenhouse aisle at the pilot site, between rows of flowering plants", cap: "Our pilot site greenhouse" },
+            ].map((p, i) => (
+              <li key={p.name} className={i === 2 ? "col-span-2 sm:col-span-1" : ""}>
+                <figure>
+                  <Photo name={p.name} alt={p.alt} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className={`rounded-[var(--radius-card)] ${i === 2 ? "aspect-[4/3] sm:aspect-[3/4]" : "aspect-[3/4]"}`} />
+                  <figcaption className="mt-2 text-[0.92rem] text-muted">{p.cap}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 

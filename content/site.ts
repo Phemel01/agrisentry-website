@@ -7,7 +7,7 @@ export const site = {
   // true  → items still awaiting confirmation are shown with an amber
   //         "[CONFIRM BEFORE PUBLISHING]" tag, and a review banner appears.
   // false → those items are hidden. Set to false before sharing the site.
-  reviewMode: true,
+  reviewMode: false,
 
   name: "AgriSentry",
   legalName: "AgriSentry (Pty) Ltd",
@@ -56,11 +56,23 @@ export const site = {
 
   // Optional hero photograph (put the file in public/images/).
   // Must be approved, show no device internals, and have consent from anyone shown.
-  heroImage: null as null | { src: string; alt: string },
+  // Photos live in public/images/pilot/ as <name>-480.webp and <name>-960.webp.
+  heroImage: {
+    name: "hero",
+    alt: "An AgriSentry team member installing a field monitoring node in a planter at our pilot site",
+    caption: "Installing field nodes at our pilot site",
+  } as null | { name: string; alt: string; caption?: string },
 
   // Optional official logo (put the file in public/brand/). Until set, a
   // typeset wordmark is used.
-  logo: null as null | { src: string; alt: string },
+  logo: { src: "/brand/agrisentry-logo-web.png", alt: "AgriSentry", width: 356, height: 128 } as null | {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  },
+  // Square icon used on dark backgrounds, favicons and search results.
+  logoIcon: "/brand/agrisentry-icon-web.png",
 
   // Shown on the Journey and Awards pages. Update whenever you change them.
   lastUpdated: "2026-12-08",

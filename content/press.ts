@@ -91,12 +91,12 @@ export const press: PressItem[] = [
   {
     id: "update-pilot-prep",
     kind: "update",
-    title: "Preparing for field validation",
+    title: "Pilot testing has started",
     publisher: "AgriSentry",
     date: "2026-12-08",
     displayDate: "December 2026",
     summary:
-      "We are refining the product and preparing our first validation sites. Farmers and organisations who would like to take part can register interest on our Partner page.",
+      "Our first field nodes are installed at our pilot site, in beds, planters and pots. We are now looking for more farms and partner organisations to join the pilot through our Partner page.",
     status: "verified",
   },
 ];

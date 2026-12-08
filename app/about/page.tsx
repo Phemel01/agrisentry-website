@@ -42,9 +42,9 @@ export default function AboutPage() {
             </p>
             <p>
               In 2025 the concept won the grand prize at the TCS Sustainathon South Africa. In 2026 we registered
-              AgriSentry (Pty) Ltd and began preparing for field validation with farmers. Our aim now is to prove, with
-              real measurements, that affordable monitoring can help farmers decide better and build the evidence they
-              need to grow.
+              AgriSentry (Pty) Ltd and started pilot testing at our first site. Our aim now is to prove, with real
+              measurements, that affordable monitoring can help farmers decide better and build the evidence they need
+              to grow.
             </p>
             <p>
               Read the full timeline on our <Link href="/journey/">Journey</Link> page, or meet the{" "}

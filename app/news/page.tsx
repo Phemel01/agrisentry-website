@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import { press } from "@/content/press";
 import { pageMetadata } from "@/lib/seo";
-import { isVisible } from "@/lib/urls";
+import { asset, isVisible } from "@/lib/urls";
 import { PressCard } from "@/components/cards";
 import { ButtonLink, ConfirmTag, PageHero, Section, SectionHeading } from "@/components/ui";
 
@@ -13,10 +13,10 @@ export const metadata = pageMetadata({
 });
 
 const companyDescription =
-  "AgriSentry (Pty) Ltd is a Cape Town AgriTech company developing affordable, modular farm monitoring for smallholder and emerging farmers. Low-cost field sensors track soil moisture, temperature, humidity and light, and the system turns those readings into simple guidance and a digital farm-performance record that can support conversations with cooperatives, funders and insurers. AgriSentry won the TCS Sustainathon South Africa 2025 grand prize and has a working prototype. It is preparing field validation with South African farmers and partner organisations.";
+  "AgriSentry (Pty) Ltd is a Cape Town AgriTech company developing affordable, modular farm monitoring for smallholder and emerging farmers. Low-cost field sensors track soil moisture, temperature, humidity and light, and the system turns those readings into simple guidance and a digital farm-performance record that can support conversations with cooperatives, funders and insurers. AgriSentry won the TCS Sustainathon South Africa 2025 grand prize and has a working prototype. It has started pilot testing and is looking for more farms and partner organisations to join.";
 
 const founderBio =
-  "Phemelo Maile is co-founder of AgriSentry, where he leads product, hardware and technical strategy. He was part of the team that won the TCS Sustainathon South Africa 2025 grand prize with AgriSentry, and now leads the company's work towards field validation with farmers.";
+  "Phemelo Maile is co-founder of AgriSentry, where he leads product, hardware and technical strategy. He was part of the team that won the TCS Sustainathon South Africa 2025 grand prize with AgriSentry, and now leads the company's pilot testing.";
 
 export default function NewsPage() {
   const items = press.filter((p) => isVisible(p.status)).sort((a, b) => b.date.localeCompare(a.date));
@@ -79,13 +79,22 @@ export default function NewsPage() {
               <p className="mt-3 text-ink">{founderBio}</p>
               <ConfirmTag className="mt-3" note="Phemelo to approve this bio." />
             </article>
-            {site.reviewMode ? (
-              <article className="rounded-[var(--radius-card)] border-2 border-dashed border-[#c98a12] bg-field p-6 md:p-8">
-                <h3 className="text-[1.15rem] font-bold">Downloads: logo and approved team photo</h3>
-                <p className="mt-2 text-muted">Add files to public/press/ and link them here once approved.</p>
-                <ConfirmTag className="mt-3" note="Hidden on the live site until files are added." />
-              </article>
-            ) : null}
+            <article className="rounded-[var(--radius-card)] bg-field p-6 md:p-8">
+              <h3 className="text-[1.15rem] font-bold">Logo</h3>
+              <p className="mt-2 text-ink">Transparent PNG files for print and screen.</p>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                <li>
+                  <a href={asset("/brand/agrisentry-logo.png")} download className="font-semibold">
+                    Full logo (PNG)
+                  </a>
+                </li>
+                <li>
+                  <a href={asset("/brand/agrisentry-icon.png")} download className="font-semibold">
+                    Icon only (PNG)
+                  </a>
+                </li>
+              </ul>
+            </article>
           </div>
         </div>
       </Section>

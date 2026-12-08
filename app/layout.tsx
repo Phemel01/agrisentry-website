@@ -13,7 +13,10 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   icons: {
-    icon: [{ url: asset("/favicon.svg"), type: "image/svg+xml" }, { url: asset("/favicon-32.png"), sizes: "32x32" }],
+    icon: [
+      { url: asset("/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: asset("/icon-192.png"), sizes: "192x192", type: "image/png" },
+    ],
     apple: asset("/apple-touch-icon.png"),
   },
   robots: site.reviewMode ? { index: false, follow: false } : { index: true, follow: true },
@@ -32,7 +35,7 @@ const orgJsonLd = {
   name: site.name,
   legalName: site.legalName,
   url: absUrl("/"),
-  logo: absUrl("/apple-touch-icon.png"),
+  logo: absUrl("/brand/agrisentry-icon-web.png"),
   description: site.description,
   address: {
     "@type": "PostalAddress",

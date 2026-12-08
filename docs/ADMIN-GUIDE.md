@@ -69,9 +69,10 @@ Edit labels, hints or options. `required: true` makes a question compulsory; `ha
 - `emails`: add addresses only after they are set up and tested; they then appear on the Contact page
 - `linkedin`: the company page
 
-### Hero photograph and logo (`content/site.ts`)
-- Upload to `public/images/` (hero, landscape, about 1600 px wide, WebP) or `public/brand/` (logo, SVG preferred).
-- Set `heroImage: { src: "/images/hero.webp", alt: "Describe what the photo shows" }` or `logo: { src: "/brand/agrisentry-logo.svg", alt: "AgriSentry" }`.
+### Photos and logo (`content/site.ts`)
+- Photos live in `public/images/pilot/` in two sizes: `<name>-480.webp` and `<name>-960.webp` (960 px is the long edge for portrait photos). The `Photo` component picks the right size for each screen.
+- The hero photo is set by `heroImage: { name: "hero", alt: "…", caption: "…" }`; change `name` to use another photo.
+- The logo files are in `public/brand/`: `agrisentry-logo-web.png` (header), `agrisentry-icon-web.png` (footer and search results), and full-size versions offered as downloads on the News page.
 - Photos must not show device internals, wiring, serial numbers or dashboards, and need consent from anyone pictured.
 - Before uploading, crop out the device if needed and strip location metadata (most photo apps offer "remove location" on export).
 

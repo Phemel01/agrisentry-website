@@ -18,8 +18,8 @@ export default function PartnerPage() {
         crumbs={[{ name: "Partner with us", path: "/partner/" }]}
         intro={
           <p>
-            AgriSentry is preparing field validation. Choose the option that fits you, answer a few questions, and the
-            team will get back to you.
+            Our pilot has started and we are looking for more sites and partners. Choose the option that fits you,
+            answer a few questions, and the team will get back to you.
           </p>
         }
       />

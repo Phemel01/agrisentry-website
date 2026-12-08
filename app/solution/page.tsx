@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Photo } from "@/components/Photo";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink, ConfirmTag, JsonLd, PageHero, Section, SectionHeading } from "@/components/ui";
@@ -49,7 +50,7 @@ const conditions = [
 const faqs: { q: string; a: string }[] = [
   {
     q: "Is AgriSentry commercially available yet?",
-    a: "Not yet. AgriSentry has a working prototype and is in product refinement and field validation. Farmers and organisations can register interest in a pilot or demonstration now.",
+    a: "Not yet. AgriSentry has a working prototype and pilot testing has started at our first site. Farmers and organisations can register interest in joining the pilot or seeing a demonstration.",
   },
   {
     q: "What conditions can the system monitor?",
@@ -65,7 +66,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How can a farmer or organisation join a pilot?",
-    a: "Use the forms on our Partner page. Tell us about your farm or network, and we will contact you to discuss whether it suits the current validation round.",
+    a: "Use the forms on our Partner page. Tell us about your farm or network, and we will contact you to discuss whether it suits the next round of pilot sites.",
   },
   {
     q: "Who owns the farm data?",
@@ -89,7 +90,7 @@ export default function SolutionPage() {
       />
 
       <Section tone="white" labelledBy="status-title">
-        <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-field p-7 md:grid-cols-[auto_1fr] md:items-start md:p-10">
+        <div className="grid gap-8 rounded-[var(--radius-panel)] border border-line bg-field p-7 md:grid-cols-[auto_1fr_16rem] md:items-start md:p-10">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sentry text-white">
             <IconSprout size={28} />
           </span>
@@ -98,8 +99,9 @@ export default function SolutionPage() {
               Where we are today
             </h2>
             <p className="mt-3 max-w-[64ch] text-ink">
-              We have a working prototype and are preparing field validation with farmers. AgriSentry is not yet on
-              general sale. Pilot sites will help us confirm performance, pricing and support before a wider launch.
+              We have a working prototype, and pilot testing has started: field nodes are installed at our first
+              pilot site. AgriSentry is not yet on general sale. The pilot will help us confirm performance, pricing
+              and support before a wider launch.
             </p>
             {site.trl.confirmed ? (
               <p className="mt-3 text-ink">The prototype is at {site.trl.text}.</p>
@@ -109,6 +111,15 @@ export default function SolutionPage() {
               </p>
             ) : null}
           </div>
+          <figure>
+            <Photo
+              name="beds-wide"
+              alt="Field node probes in the soil between young plants at the pilot site"
+              sizes="(min-width: 768px) 16rem, 100vw"
+              className="aspect-[4/3] rounded-[var(--radius-card)]"
+            />
+            <figcaption className="mt-2 text-[0.92rem] text-muted">Nodes in the ground at our pilot site</figcaption>
+          </figure>
         </div>
       </Section>
 

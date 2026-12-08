@@ -20,8 +20,8 @@ Work through this before sharing the site publicly (for example, before a networ
 - [ ] Website terms reviewed.
 
 ## Content and assets
-- [ ] Official logo added (`site.logo`), favicon and share image regenerated from it.
-- [ ] Hero photo added (`site.heroImage`) with meaningful alt text, or the illustration kept deliberately.
+- [x] Official logo added (`site.logo`), favicon and share image regenerated from it.
+- [x] Hero photo added (`site.heroImage`) with meaningful alt text.
 - [ ] Team portraits added; each member has set `confirmed: true`.
 - [ ] Founder bio on the News page approved by Phemelo.
 - [ ] One-page company profile prepared and approved (optional). Never the full pitch deck or cost breakdown.
@@ -30,7 +30,7 @@ Work through this before sharing the site publicly (for example, before a networ
 ## Technical
 - [ ] Formspree endpoint added; a test sent from every form on a phone; emails received.
 - [ ] Custom domain connected, HTTPS enforced, deployment re-run.
-- [ ] `reviewMode: false`; check that no amber tags remain and that pending items have disappeared.
+- [x] `reviewMode: false`; check that no amber tags remain and that pending items have disappeared.
 - [ ] Open every page on a phone: navigation menu, forms, tap targets, text size.
 - [ ] Run Lighthouse in Chrome DevTools (Performance, Accessibility, Best Practices, SEO) on the home page and the Partner page.
 - [ ] Share the link in WhatsApp or LinkedIn's post inspector to check the preview image and title.
